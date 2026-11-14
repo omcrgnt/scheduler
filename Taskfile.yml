@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: 3
+
+vars:
+  DOCKER_IMAGE: golang:alpine
+
+tasks:
+  test-u:
+    desc: Unit tests
+    cmds:
+      - |
+        docker run --rm \
+          -v "{{.USER_WORKING_DIR}}:/workspace" \
+          -w /workspace \
+          {{.DOCKER_IMAGE}} \
+          sh -c "go test -v ./..."
+
+  test:
+    desc: All tests
+    cmds:
+      - task: test-u
+
+  doc:
+    desc: "Package docs (pkgsite) at http://localhost:8080/github.com/omcrgnt/scheduler"
+    interactive: true
+    cmds:
+      - echo "run pkgsite against module github.com/omcrgnt/scheduler"
